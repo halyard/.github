@@ -13,15 +13,17 @@ approval_defaults:
     invalidate_on_push: true
 approval_rules:
   - name: author is dependabot
-    has_author_in:
-      users:
-        - dependabot[bot]
+    if:
+      has_author_in:
+        users:
+          - dependabot[bot]
     requires:
       count: 0
   - name: author is maintainer
-    has_author_in:
-      permissions:
-        - maintain
+    if:
+      has_author_in:
+        permissions:
+          - maintain
     requires:
       count: 0
   - name: approved by maintainer
